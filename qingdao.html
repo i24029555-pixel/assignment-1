@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qingdao Travel Guide</title>
+  <style>
+    :root {
+      --bg: #F7F4EC;
+      --sea-light: #DCEAF4;
+      --sea-mid: #A9D6E5;
+      --sea-deep: #5A7E9E;
+      --sand: #EADBC8;
+      --text: #4A4A4A;
+      --white: #ffffff;
+      --shadow: 0 16px 36px rgba(90, 126, 158, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      border-radius: 22px;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      background:
+        linear-gradient(rgba(90, 126, 158, 0.38), rgba(90, 126, 158, 0.38)),
+        url("images/2.jpg") center center / cover no-repeat;
+      color: #ffffff;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 1.06;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--sand);
+      color: var(--text);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn:hover,
+    .btn:focus {
+      transform: translateY(-3px);
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(247, 244, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(90, 126, 158, 0.12);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: var(--sea-deep);
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--sea-deep);
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 84px 24px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px;
+      align-items: center;
+    }
+
+    .section:nth-child(even) .section-grid .text-block {
+      order: 2;
+    }
+
+    .section:nth-child(even) .section-grid .image-block {
+      order: 1;
+    }
+
+    .text-block {
+      background-color: rgba(255, 255, 255, 0.56);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: rgba(169, 214, 229, 0.3);
+      color: var(--sea-deep);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      color: var(--sea-deep);
+      margin-bottom: 18px;
+    }
+
+    .text-block p + p {
+      margin-top: 16px;
+    }
+
+    .image-block img {
+      min-height: 420px;
+      box-shadow: var(--shadow);
+    }
+
+    .highlight {
+      background: linear-gradient(180deg, transparent 62%, rgba(234, 219, 200, 0.8) 62%);
+    }
+
+    .cta {
+      margin: 24px;
+      background: linear-gradient(135deg, var(--sea-deep), #7fb8cd);
+      color: #ffffff;
+      border-radius: 32px;
+      padding: 70px 24px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      max-width: 720px;
+      margin: 0 auto 26px;
+      font-size: 1.05rem;
+    }
+
+    .back-home {
+      display: inline-block;
+      text-decoration: none;
+      background-color: var(--sand);
+      color: var(--text);
+      padding: 14px 30px;
+      border-radius: 999px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px 40px;
+      font-size: 0.92rem;
+      color: rgba(74, 74, 74, 0.82);
+    }
+
+    @media (max-width: 900px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section:nth-child(even) .section-grid .text-block,
+      .section:nth-child(even) .section-grid .image-block {
+        order: unset;
+      }
+
+      .image-block img {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 48px 20px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section {
+        padding: 64px 20px;
+      }
+
+      .text-block {
+        padding: 26px;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <h1>Qingdao, Where the Sea Meets the Soul</h1>
+      <p>
+        Qingdao is a coastal city filled with ocean breeze, elegant architecture,
+        famous local beer, and the rare beauty of mountains rising beside the sea.
+        It is a place to slow down, explore, and experience a different rhythm of travel.
+      </p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#sea">Explore the City</a>
+        <a class="btn btn-secondary" href="index.html">Back to Welcome</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">Qingdao</a>
+      <div class="nav-links">
+        <a href="#sea">Sea</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#flavor">Flavor</a>
+        <a href="#laoshan">Laoshan</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section" id="sea">
+    <div class="section-grid">
+      <div class="text-block">
+        <span class="section-tag">Coastline</span>
+        <h2>Embrace the Ocean</h2>
+        <p>
+          Qingdao’s coastline offers a calm and refreshing view of the sea. The city is known
+          for its clean beaches, open sky, and gentle waves, creating a peaceful atmosphere for
+          both visitors and locals. Walking by the shore, you can feel the rhythm of the ocean
+          and enjoy a slower, more relaxed side of travel.
+        </p>
+        <p>
+          From the famous <span class="highlight">Zhanqiao Pier</span> to the spacious beach at
+          <span class="highlight">Shilaoren</span>, each coastal stop reveals a different side of Qingdao.
+          Some places are lively and iconic, while others are quiet and soft, but all of them share the same charm:
+          fresh air, wide blue views, and the comforting presence of the sea.
+        </p>
+      </div>
+      <div class="image-block">
+        <img src="images/3.jpg" alt="Qingdao seaside landscape with coastline and ocean view" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="section-grid">
+      <div class="text-block">
+        <span class="section-tag">Cityscape</span>
+        <h2>A City with Stories</h2>
+        <p>
+          Qingdao stands out for its unique cityscape, where Chinese urban life meets European-style
+          architecture. Red roofs, stone buildings, and tree-lined streets give the city a timeless and elegant identity.
+          Walking through these neighborhoods feels like stepping into a place shaped by history, memory, and quiet beauty.
+        </p>
+        <p>
+          Areas such as <span class="highlight">Badaguan</span> are especially famous for their villas,
+          garden streets, and romantic atmosphere. Landmarks like <span class="highlight">St. Michael’s Cathedral</span>
+          add another layer of visual character, making Qingdao not only a seaside destination but also a city rich in cultural texture.
+        </p>
+      </div>
+      <div class="image-block">
+        <img src="images/4.jpg" alt="Historic European-style architecture in Qingdao with red roofs" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flavor">
+    <div class="section-grid">
+      <div class="text-block">
+        <span class="section-tag">Local Life</span>
+        <h2>Taste the City</h2>
+        <p>
+          Qingdao is a city that can be experienced through flavor as much as scenery. Fresh seafood,
+          lively street dining, and the city’s famous beer culture create a travel experience that feels both vibrant and easygoing.
+          Meals here are not just about food. They are part of the city’s daily rhythm and local identity.
+        </p>
+        <p>
+          A visit to the <span class="highlight">Tsingtao Beer Museum</span> introduces the story behind one of China’s best-known beers.
+          Beyond the museum, local restaurants and open-air seafood spots offer the full experience: cold beer,
+          simple cooking, and a relaxed atmosphere by the coast. It is one of the most memorable ways to understand Qingdao.
+        </p>
+      </div>
+      <div class="image-block">
+        <img src="images/5.jpg" alt="Qingdao local food and beer served in a lively dining setting" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="laoshan">
+    <div class="section-grid">
+      <div class="text-block">
+        <span class="section-tag">Nature</span>
+        <h2>Where Mountains Meet the Sea</h2>
+        <p>
+          Beyond the city center, Qingdao reveals another layer of beauty through <span class="highlight">Laoshan Mountain</span>.
+          Rising near the coastline, Laoshan is known for its dramatic scenery, fresh air, and spiritual atmosphere.
+          It is one of the rare places where mountain landscapes and sea views can be enjoyed together.
+        </p>
+        <p>
+          Visitors can hike along peaceful trails, admire natural rock formations, or explore historic Taoist temples hidden among the hills.
+          Laoshan offers a quieter, deeper side of Qingdao, bringing together movement, reflection, and the refreshing energy of nature.
+        </p>
+      </div>
+      <div class="image-block">
+        <img src="images/6.jpg" alt="Laoshan mountain scenery in Qingdao with natural coastal landscape" />
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Start Your Journey to Qingdao</h2>
+    <p>
+      With its ocean views, historic streets, local flavors, and mountain landscapes,
+      Qingdao is more than a destination. It is a place where relaxation and discovery exist side by side.
+    </p>
+    <a class="back-home" href="index.html">Return to Welcome Page</a>
+  </section>
+
+  <footer>
+    Qingdao Promotional Webpage | Designed with HTML and CSS only
+  </footer>
+</body>
+</html>
